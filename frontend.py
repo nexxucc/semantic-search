@@ -5,8 +5,7 @@ import streamlit as st
 
 API = os.environ.get("FRONTEND_API_URL", "http://localhost:8000")
 
-st.set_page_config(page_title="Newsgroups Search",
-                   page_icon="🔍", layout="centered")
+st.set_page_config(page_title="Newsgroups Search", layout="centered")
 
 st.title("Newsgroups Semantic Search")
 
