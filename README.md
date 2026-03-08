@@ -24,7 +24,7 @@ source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 
 # 3. Run ingestion (one-time, ~5–10 min on CPU)
-python scripts/ingest.py
+python -m scripts.ingest
 
 # 4. Start the API
 uvicorn app.main:app --host 0.0.0.0 --port 8000
@@ -39,8 +39,13 @@ Interactive docs: **http://localhost:8000/docs**
 # Build and start (ingestion runs automatically on first launch)
 docker compose up --build
 
-# Or without compose
+# Or without compose (recommended: Docker named volume)
 docker build -t semantic-search .
+docker volume create semantic-search-data
+docker run -p 8000:8000 -v semantic-search-data:/app/data semantic-search
+
+# Optional bind mount (ensure host directory is writable by UID 1001 first)
+mkdir -p data && sudo chown -R 1001:1001 data
 docker run -p 8000:8000 -v $(pwd)/data:/app/data semantic-search
 ```
 
